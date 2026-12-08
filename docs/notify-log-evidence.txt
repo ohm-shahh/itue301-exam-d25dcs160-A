@@ -1,0 +1,10 @@
+# Server Console Output: Async Notification Evidence
+# Captured from running SwiftParcel backend (node server.js) during POST /api/v1/parcels
+
+[NOTIFY] start 2026-12-08T08:29:35.913Z trackingId=SP17967185759062223 destination=Pune email=customer@swiftparcel.test
+[POST] [/api/v1/parcels] [201] [11ms]
+[NOTIFY] done 2026-12-08T08:29:37.922Z trackingId=SP17967185759062223 email=customer@swiftparcel.test
+
+# Observation:
+# - HTTP 201 response finished in 11ms ([POST] [/api/v1/parcels] [201] [11ms]).
+# - [NOTIFY] done logged ~2009ms later (08:29:37.922Z vs 08:29:35.913Z), proving the 201 response did not wait for the async listener.

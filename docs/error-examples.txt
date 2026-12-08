@@ -1,0 +1,24 @@
+=== 1. 400 Validation Error (weightKg: 100) ===
+Command: curl -i -X POST http://localhost:5000/api/v1/parcels -H "Authorization: Bearer <CUSTOMER_TOKEN>" -H "Content-Type: application/json" -d '{"originHubId":"6b17bfc89bbd19c8e195c895","destinationCity":"Surat","weightKg":100,"serviceType":"express"}'
+HTTP Status: 400
+Response Body: {"success":false,"message":"Weight cannot exceed 30 kg","errors":["Weight cannot exceed 30 kg"]}
+
+=== 2. 409 Duplicate Email ===
+Command: curl -i -X POST http://localhost:5000/api/v1/auth/register -H "Content-Type: application/json" -d '{"name":"Aarav Patel","email":"customer@swiftparcel.test","password":"Password123"}'
+HTTP Status: 409
+Response Body: {"success":false,"message":"Email already registered"}
+
+=== 3. 400 CastError (Bad ObjectId) ===
+Command: curl -i -X PATCH http://localhost:5000/api/v1/parcels/invalid-id-123/cancel -H "Authorization: Bearer <CUSTOMER_TOKEN>"
+HTTP Status: 400
+Response Body: {"success":false,"message":"Invalid _id format"}
+
+=== 4. 403 Non-Owner Cancel ===
+Command: curl -i -X PATCH http://localhost:5000/api/v1/parcels/6b17bfc89bbd19c8e195c89f/cancel -H "Authorization: Bearer <OTHER_CUSTOMER_TOKEN>"
+HTTP Status: 403
+Response Body: {"success":false,"message":"Forbidden: you can only cancel your own parcels"}
+
+=== 5. 400 Skipped Status Move (booked -> delivered) ===
+Command: curl -i -X PATCH http://localhost:5000/api/v1/parcels/6b17bfc89bbd19c8e195c89f/status -H "Authorization: Bearer <AGENT_TOKEN>" -H "Content-Type: application/json" -d '{"status":"delivered"}'
+HTTP Status: 400
+Response Body: {"success":false,"message":"Invalid status transition from \"booked\" to \"delivered\""}
